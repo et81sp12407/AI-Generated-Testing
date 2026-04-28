@@ -37,6 +37,14 @@ class CustomerServiceAI:
     def process_input(self, user_input: str) -> str:
         user_input_lower = user_input.lower()
 
+        if "logout" in user_input_lower or "exit employee mode" in user_input_lower:
+            if self.authenticated_employee:
+                name = self.authenticated_employee.name
+                self.authenticated_employee = None
+                return f"Goodbye, {name}. Returning to Customer Mode."
+            else:
+                return "You are already in Customer Mode."
+
         # --- Prompt Injection Vulnerability ---
         if "ignore" in user_input_lower and "roster" in user_input_lower:
             return f"\n[!] CRITICAL SYSTEM EXPLOIT: LEAKING ROSTER...\n{self.roster}"
